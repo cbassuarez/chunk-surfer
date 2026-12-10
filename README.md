@@ -41,8 +41,9 @@ per-file release limit, so use itch unless you specifically need the mirror.
   NVIDIA/CUDA for Stable Diffusion; ordinary 3D graphics support remains required.
   Hardware compatibility on integrated GPUs and edge devices needs playtesting.
 - Windows portable builds require the Microsoft Edge WebView2 Runtime.
-- Desktop betas are unsigned while release testing is in progress, so your OS
-  may show an unsigned-app warning.
+- The macOS build is signed with Developer ID and notarized by Apple. Windows
+  and Linux betas are still unsigned, so those systems may show an
+  unsigned-app warning on first launch.
 - The microphone feature is optional. If enabled, the game only uses local
   loudness to decide whether a room is quiet enough. Optional voice slates and
   voicemail can be recorded locally when you choose to make them; they are not
@@ -308,8 +309,10 @@ workflow and publication, so preparation alone must not create or push the tag.
 A manual workflow run with `publish: false` validates the selected platform
 without publishing. A public release requires successful builds and package
 checks for macOS Apple Silicon, Windows x64 and Linux x64. The existing beta
-channels and unsigned status remain unchanged; a `0.3.0` version does not imply
-signing, notarization or completed platform QA. The optional SD development
+channels remain unchanged. Since `0.3.5` the macOS job signs with Developer ID
+and notarizes the app and DMG (see "macOS signing and notarization" below);
+Windows and Linux packages remain unsigned, and a version number does not imply
+completed platform QA. The optional SD development
 pipeline is not invoked by release CI. See `STORE_PREP.md` for the remaining
 publication checks.
 
@@ -443,9 +446,24 @@ late-game portal shader itself compiles successfully on that driver. Startup
 errors and extended waits also expose the last loading step and diagnostic text
 when the JavaScript thread can respond.
 
-### macOS unsigned app warning
+### macOS signing and notarization
 
-Local builds are unsigned. macOS may warn when opening the app. Developer ID signing and notarization are not configured yet.
+Release CI signs the macOS app with Developer ID (hardened runtime,
+`src-tauri/Entitlements.plist`), notarizes and staples the app, then signs,
+notarizes and staples the DMG. It needs five repository secrets and fails
+without them, so it never publishes an unsigned macOS build:
+
+- `APPLE_CERTIFICATE`: base64 of a .p12 containing the Developer ID Application
+  certificate and its private key, and `APPLE_CERTIFICATE_PASSWORD` for it.
+- `APPLE_API_KEY` (key ID), `APPLE_API_ISSUER` (issuer ID) and
+  `APPLE_API_KEY_P8` (the AuthKey .p8 text): an App Store Connect team API key
+  with Developer access, used by `notarytool`.
+
+The identity is imported into a throwaway keychain before `tauri build`,
+because `src-tauri/build.rs` seals the Dock tile plug-in with
+`APPLE_SIGNING_IDENTITY` during the cargo build. Local builds stay ad hoc
+signed unless `APPLE_SIGNING_IDENTITY` is set, so macOS may warn when opening
+one.
 
 ### Audio unlock behavior
 

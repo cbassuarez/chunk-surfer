@@ -84,7 +84,7 @@ workflow; do not use either merely to test preparation.
 
 ## Signing
 
-- macOS Developer ID TODO.
+- macOS Developer ID: signed and notarized in release CI since 0.3.5 (README, "macOS signing and notarization"). The Developer ID Application certificate in use expires 2031-07-17.
 - Windows certificate TODO.
 - Linux checksums TODO.
 - Tauri updater signing TODO.

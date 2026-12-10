@@ -122,9 +122,9 @@ Keep what you find. Decide what to leave. Reach an ending and check **ARCHIVE / 
 These blocks assume the named release will be posted. Verify the release facts before using them. Internal review and verification status should not appear as player-facing release prose.
 
 <!-- COPY: ITCH BETA START -->
-## v0.3.0 public beta
+## v0.3.5 public beta
 
-Save compatibility, performance, and packaging may change in later updates. Desktop builds are unsigned; first-launch instructions and controls are below the downloads.
+Save compatibility, performance, and packaging may change in later updates. The macOS build is signed and notarized; Windows and Linux builds are unsigned. First-launch instructions and controls are below the downloads.
 
 - **macOS:** Apple Silicon DMG.
 - **Windows:** x64 portable ZIP. Microsoft Edge WebView2 Runtime required.

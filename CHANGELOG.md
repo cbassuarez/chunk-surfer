@@ -5,6 +5,30 @@ the matching section below, so a tag without one will not pass preflight.
 
 The 0.1.x betas were not sectioned here; see the git history for those.
 
+## 0.3.5
+
+### Distribution
+
+- The macOS Apple Silicon DMG is signed with a Developer ID certificate and
+  notarized by Apple, with the ticket stapled to both the app and the disk
+  image. It opens like any other downloaded Mac app, with no Open Anyway step
+  in Privacy & Security.
+- Windows and Linux packages remain unsigned; their first-launch steps are
+  unchanged.
+
+### World
+
+- The handheld torch is drawn close, in the world's own perspective and light:
+  the recordist's hand and sleeve around the actual van torch at its physical
+  size, lit by the room it is in, replacing the small corner view. The beam
+  leaves the lens you see, and the torch stays in the hand when it is off.
+- The man with the tip-off waits in front of the Lyric in the yard, where the
+  walk from the van actually passes, and still leaves through the wall.
+- The black wall that stood across the gardens walk in front of the Lyric is
+  gone.
+- The credits list the background-voice crowd recordings (CC0 and CC BY, from
+  Freesound).
+
 ## 0.3.0
 
 - Local debug dialogue review: god-menu toggle, Shift-click editing of dialogue,
