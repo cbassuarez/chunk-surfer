@@ -74,18 +74,14 @@ test('collision freshness follows exact selected mesh bytes, independently of un
   }
 });
 
-test('the actual standalone service sheet blocks a sweep only when its optional pack is visible',()=>{
-  const a=[167.5,489],b=[167.5,490],from=body(a),to=body(b),placed=instance('opening-street-service-history');
+test('the retired service sheet leaves no wall: its old crossing is open, and mandatory skin stays solid',()=>{
+  const a=[167.5,489],b=[167.5,490];
+  assert.equal(instances.some(i=>i.id==='opening-street-service-history'),false,'the pre-turn sheet is not placed');
   assert.ok(FP.canStep(...a,...b,{keys:new Set()}).ok);
-  assert.ok(originalTriangleCrossing(from,to,placed),'the original rusty sheet crosses a real half-metre eye segment');
-  assert.equal(step(from,to,[placed]).ok,false);
-  PROPS.setColliderGroupEnabled('opening-street',false);
-  assert.equal(PROPS.propCanOccupy(...b,{from:{x:a[0],y:a[1]}}),true,'unloaded optional material receiver leaves no invisible wall');
-  assert.equal(PROPS.propCanOccupy(193,533,{from:{x:192,y:533}}),false,'mandatory original Ellery skin remains solid');
   try{
     PROPS.setColliderGroupEnabled('opening-street',true);
-    assert.equal(PROPS.propCanOccupy(...b,{from:{x:a[0],y:a[1]}}),false,'a visible sheet refuses an actual continuous crossing');
-    assert.equal(PROPS.propCanOccupy(...b),true,'both endpoints can stand clear of this thin surface; the sweep catches it');
+    assert.equal(PROPS.propCanOccupy(...b,{from:{x:a[0],y:a[1]}}),true,'with the opening-street pack visible, the old crossing is free');
+    assert.equal(PROPS.propCanOccupy(193,533,{from:{x:192,y:533}}),false,'mandatory original Ellery skin remains solid');
   }finally{PROPS.setColliderGroupEnabled('opening-street',false);}
 });
 

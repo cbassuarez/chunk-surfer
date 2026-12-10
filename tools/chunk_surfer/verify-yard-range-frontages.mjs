@@ -55,7 +55,9 @@ export function verifyServicePacked(){
   const instances=PROPS.renderInstances({inscriptions:false}),skinPose=instances.find(p=>p.mesh==='opening_street_service_history');
   const toWorld=(p,pose)=>{const c=Math.cos(pose.yaw||0),s=Math.sin(pose.yaw||0),scale=pose.scale||1,x=p[0]*scale*(pose.scaleX??1),y=p[1]*scale*(pose.scaleY??1),z=p[2]*scale*(pose.scaleZ??1);return[pose.x+x*c-z*s,pose.y+y,pose.z+x*s+z*c];};
   const toLocal=(p,pose)=>{const c=Math.cos(pose.yaw||0),s=Math.sin(pose.yaw||0),x=p[0]-pose.x,z=p[2]-pose.z,scale=pose.scale||1;return[(x*c+z*s)/(scale*(pose.scaleX??1)),(p[1]-pose.y)/(scale*(pose.scaleY??1)),(-x*s+z*c)/(scale*(pose.scaleZ??1))];};
-  const skinWorld=skin.triangles.map(t=>({...t,points:t.points.map(p=>toWorld(p,skinPose))}));
+  // The service-history skin is retired (data/opening-street.js): with no
+  // placed pose there is no backing to measure against.
+  const skinWorld=skinPose?skin.triangles.map(t=>({...t,points:t.points.map(p=>toWorld(p,skinPose))})):[];
   const occluderMeshes=new Map();
   const yardOccluders=instances.filter(p=>p.id.startsWith('yard-')||p.id.startsWith('arrival-')||p.id.startsWith('pub-complete-')||p.mesh.startsWith('opening_street_')).flatMap(p=>{
     let local=occluderMeshes.get(p.mesh);

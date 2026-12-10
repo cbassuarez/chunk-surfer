@@ -3,6 +3,8 @@
 // its paving is now physical floor, rather than a person walking into void.
 import {F,ZONE,MATERIAL} from './floorplan/legend.js';
 import {districtLogicalAt} from './exterior-district.js';
+import {EXTERIOR_PUB} from './exterior-pub.js';
+import {yardTurnBounds} from './yard-turn.js';
 
 const freeze=value=>{
   if(value&&typeof value==='object'&&!Object.isFrozen(value)){
@@ -10,43 +12,56 @@ const freeze=value=>{
   }
   return value;
 };
-// The old address is now a closed ordinary house, not another copy of the pub.
-// This contract follows deed zero's real full occupied box in the civic row.
-// Keep it independent of the Lyric's later physical placement inside the block.
+// The Lyric's old address on West Street is a closed ordinary house now. Its
+// contract stays because the old service passage is still paved from it
+// (TOWER_WARNING_LEVELS below); the man who used to wait there does not.
 export const TOWER_WARNING_STREET_CORNER=freeze({centreX:-14.6,westFrontageSetback:.25,
   occupied:{id:'former-lyric-occupied-corner',mesh:'district_civic_frontage',
     minX:-13.92,maxX:-6.08,minZ:107.05,maxZ:112.45,minY:0,maxY:12.8}});
-// HE LEAVES THROUGH THE WALL. He stands on the doorstep of deed zero; the brick
-// pier between that front door (x -13.28..-12.23) and its first sash window
-// (x -11.42..-10.08) is the one stretch of plain masonry wide enough to take
-// him. A short curve brings him square to it and he walks on into the house
-// front. Depth does the disappearing: no fade, no timer, nothing to follow.
-const PIER={x:-11.82,face:107.05,plinth:106.91};
-// The floor grid hands the strip in front of the plinth to the building
-// (its cells end at z 106.0), so legs past that line cannot ask the grid for
-// support. They are the walk into the house, and are flagged as masonry.
-const PAVED_TO=106.0;
-function curveToPier(from,bearing,steps=5){
-  const end={x:PIER.x,z:106.55},reach=.45;
-  const c1={x:from.x+Math.sin(bearing)*reach,z:from.z+Math.cos(bearing)*reach},c2={x:end.x,z:end.z-reach};
-  return Array.from({length:steps},(_,i)=>{
-    const t=(i+1)/steps,u=1-t,w=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];
-    const z=+(w[0]*from.z+w[1]*c1.z+w[2]*c2.z+w[3]*end.z).toFixed(3);
-    return{x:+(w[0]*from.x+w[1]*c1.x+w[2]*c2.x+w[3]*end.x).toFixed(3),y:.12,z,...(z>PAVED_TO?{masonry:true}:{})};
-  });
-}
-const STAND={x:-12.75,y:.12,z:105.25};
+// HE WAITS IN FRONT OF THE LYRIC. He used to stand on the Lyric's doorstep
+// when it was on the street; it moved into the yard's rehearsal annex and he
+// stayed behind at an address nobody walks past. Seb, 2026-11-15: "he's not
+// in front of the lyric". He stands on the yard paving by its front, at the
+// south corner, facing the way you come from the van.
+//
+// HE STILL LEAVES THROUGH THE WALL. The Lyric's ground floor is shopfront and
+// an open bar, so there is no brick there to take him. Its back half is the
+// annex's retained rear range (tools/chunk_surfer/yard-public-rooms-geometry
+// .mjs, retained-rear-occupied-range): solid mass, ground to roof, sealed by
+// facade collision on every side, the bar's back wall included. He turns the
+// corner into the passage between the Lyric and the old stables and walks into
+// its south end. Depth does the disappearing: no fade, no timer, nothing to
+// follow.
+const REAR=yardTurnBounds('lyric',{x0:EXTERIOR_PUB.building.bounds.x0,x1:EXTERIOR_PUB.building.bounds.x1,
+  z0:EXTERIOR_PUB.bounds.z1,z1:EXTERIOR_PUB.building.bounds.z1});
+// The face he walks into is the block's south end; there is no plinth on it.
+const PIER={x:+((REAR.x0+REAR.x1)/2).toFixed(2),face:REAR.z0,plinth:REAR.z0};
+// Facade collision stops a 0.30 m body short of the face: legs past this line
+// are the walk into the wall, and are flagged as masonry.
+const PAVED_TO=PIER.face-.34;
+const bezier=(p0,p1,p2,p3,steps)=>Array.from({length:steps},(_,i)=>{
+  const t=(i+1)/steps,u=1-t,w=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];
+  return{x:+(w[0]*p0.x+w[1]*p1.x+w[2]*p2.x+w[3]*p3.x).toFixed(3),y:0,z:+(w[0]*p0.z+w[1]*p1.z+w[2]*p2.z+w[3]*p3.z).toFixed(3)};
+});
+const STAND={x:32.6,y:0,z:27.4};
+const ALLEY=PIER.face-.75;
 export const TOWER_WARNING=freeze({
   id:'tower-warning',
   position:STAND,
-  yaw:0,
+  // Facing west, across the yard, toward the van.
+  yaw:-Math.PI/2,
   route:[
     STAND,
-    ...curveToPier(STAND,35*Math.PI/180),
-    // From here the body is allowed into the plinth and the wall behind it.
-    // The end is deep enough that his heels and coat tails are inside too.
-    {x:PIER.x,y:.12,z:106.92,masonry:true},
-    {x:PIER.x,y:.12,z:107.95,masonry:true},
+    // Round the Lyric's south-west corner into the passage...
+    ...bezier(STAND,{x:32.6,z:25.8},{x:33.3,z:ALLEY},{x:34.6,z:ALLEY},5),
+    // ...along it, past the end of the bar...
+    {x:PIER.x-.8,y:0,z:ALLEY},
+    // ...and square to the end wall of the retained range.
+    ...bezier({x:PIER.x-.8,z:ALLEY},{x:PIER.x-.2,z:ALLEY},{x:PIER.x,z:ALLEY+.15},{x:PIER.x,z:PAVED_TO},3),
+    // From here the body is in the wall. The end is deep enough that his heels
+    // and coat tails are inside too.
+    {x:PIER.x,y:0,z:PIER.face+.45,masonry:true},
+    {x:PIER.x,y:0,z:PIER.face+1.45,masonry:true},
   ],
   pier:PIER,
   walkSpeed:.82,
@@ -54,11 +69,12 @@ export const TOWER_WARNING=freeze({
   attentionRadius:7,
   bodyRadius:.30,
   bodyHeight:1.84,
-  approach:{x:-12.75,y:.12,z:102.75,yaw:Math.PI},
+  // Two and a half metres in front of him, facing him.
+  approach:{x:STAND.x-2.5,y:0,z:STAND.z,yaw:Math.PI/2},
   lines:[
     // One line per reading, and none of them rules out the others: the job is not
     // real, the building is not empty, and saying yes is how you stop trying. He
-    // says the last one on an open street, where there is nothing to get out of.
+    // says the last one in the open yard, where there is nothing to get out of.
     {id:'refuse',text:"There is no job. Don't take it.",voice:'unknown'},
     {id:'occupied',text:'Whatever they told you, it is not an empty building.',voice:'unknown'},
     {id:'out',text:"You can still get out. Take it, and you'll stop trying.",voice:'unknown'},
@@ -73,13 +89,12 @@ export const TOWER_WARNING=freeze({
   // test/tower-warning-missing-man.spec.mjs checks these against the GLB.
   departure:{endpointMustBeOccluded:true,
     pivot:{joint:'foot_L',start:{x:-.106,z:-.0075},end:{x:-.094,z:.0647},duration:1.05}},
-  // Actual occupied street house and neighbouring workshop. The new pub room
-  // has its own inside-block shell and plays no part in this distant corner.
+  // The Lyric's retained rear range, ground to roof: the only mass at the
+  // Lyric that a body can disappear into. Hiding is decided by sight lines
+  // through it, never by distance or darkness.
   occluders:[
-    TOWER_WARNING_STREET_CORNER.occupied,
-    {id:'west-workshop-last-occupied-volume',mesh:'district_workshop_frontage',
-      minX:-21.85-TOWER_WARNING_STREET_CORNER.westFrontageSetback,
-      maxX:-16.10-TOWER_WARNING_STREET_CORNER.westFrontageSetback,minZ:106.08,maxZ:113.92,minY:.12,maxY:10.52},
+    {id:'lyric-retained-rear-range',mesh:'yard_rehearsal_range',
+      minX:REAR.x0,maxX:REAR.x1,minZ:REAR.z0,maxZ:REAR.z1,minY:0,maxY:EXTERIOR_PUB.building.roofHeight},
   ],
 });
 

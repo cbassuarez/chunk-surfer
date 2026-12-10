@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import {
-  HANDHELD_TORCH_REST, HEADLAMP_LAMP, TORCH_HANDLING_NOISE, handheldTorchLamp, recorderRaiseCost, torchKind, torchReach,
+  HANDHELD_TORCH_MODELS, HEADLAMP_LAMP, TORCH_HANDLING_NOISE, handheldTorchLamp, handheldTorchPose, recorderRaiseCost, torchKind, torchReach,
 } from '../src/game/torch-hands.js';
 import { FIELD_KIT_OPTIONS, normalizeFieldKit } from '../src/game/field-kit.js';
 import { WORKBENCH_VARIANTS, WORKBENCH_TRAYS, workbenchCatalog } from '../src/data/workbench-catalog.js';
@@ -39,11 +39,15 @@ test('the mid-take handling is on the tape but does not ruin it by itself', () =
   assert.doesNotMatch(recordist, /spoil\('you reached for the light'/, 'reaching for the light still spoils outright');
 });
 
-test('the beam comes from the hand that holds it, or from the head', () => {
-  const rest = handheldTorchLamp();
-  assert.deepEqual(rest.origin, [...HANDHELD_TORCH_REST.origin]);
-  assert.ok(rest.forward[2] < -.99 && rest.origin[0] > 0 && rest.origin[1] < 0, 'the handheld light is not low at the right, aimed ahead');
-  const swung = handheldTorchLamp({ sway: [.02, .04, .03] });
+test('the beam comes from the lens of the torch that is drawn, or from the head', () => {
+  for (const model of Object.keys(HANDHELD_TORCH_MODELS)) {
+    const pose = handheldTorchPose({ model });
+    const spec = HANDHELD_TORCH_MODELS[model];
+    const beam = pose.rotation.map((row) => row[0] * spec.beam[0] + row[1] * spec.beam[1] + row[2] * spec.beam[2]);
+    assert.ok(beam.every((v, i) => Math.abs(v - pose.lamp.forward[i]) < 1e-9), `${model}: the drawn torch does not point along its beam`);
+    assert.ok(pose.lamp.forward[2] < -.9 && pose.grip[0] > 0 && pose.grip[1] < 0, `${model}: not carried low right, aimed ahead`);
+  }
+  const swung = handheldTorchLamp({ sway: [.02, .04, .03] }), rest = handheldTorchLamp();
   assert.ok(Math.abs(swung.forward[0] - rest.forward[0]) > .01, 'the walk does not swing the beam');
   assert.ok(HEADLAMP_LAMP.origin[1] > 0 && HEADLAMP_LAMP.forward[2] === -1);
 });

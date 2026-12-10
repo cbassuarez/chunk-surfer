@@ -540,7 +540,8 @@ test('he stays clear of the house until he walks into it, and the wall then take
     return out;
   };
   const within=(w,box)=>w[0]>box.minX&&w[0]<box.maxX&&w[1]>box.minY&&w[1]<box.maxY&&w[2]>box.minZ&&w[2]<box.maxZ;
-  for(let n=0;n<170;n++){
+  // Walk until the route is done (it rounds the Lyric's corner first), with a cap.
+  for(let n=0;n<600&&!towerWarningFrame(state).routeFinished;n++){
     state=stepTowerWarning(state,{dt:.1});
     const frame=towerWarningFrame(state);if(frame.position.z>WARNING.pier.plinth-.55||n%4)continue;
     // One millimetre tolerates tailoring contact; nothing reaches the house
@@ -553,7 +554,7 @@ test('he stays clear of the house until he walks into it, and the wall then take
   assert.ok(checked>=4);assert.equal(frame.routeFinished,true);
   assert.equal(frame.visible,true,'the body is retired by the host on real occlusion, not by this walk');
   inside=skinned(frame,towerWarningPerformance(frame,{assetContract:builtContract}));
-  assert.ok(inside.every(w=>within(w,house)),'coat tails, heels and hat brim are all inside the house front');
+  assert.ok(inside.every(w=>within(w,house)),'coat tails, heels and hat brim are all inside the wall');
 });
 
 test('the actual renderer attaches world smoke and ember light to its sampled hand and uses only owned PCM density',()=>{

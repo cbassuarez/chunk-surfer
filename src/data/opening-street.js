@@ -52,7 +52,12 @@ export const OPENING_STREET_PARK = freeze({
 export const OPENING_STREET_PROPS = freeze([
   freeze({id:'opening-street-ground',mesh:'opening_street_ground',x:58,y:207.5,yaw:0,scale:1,interactive:false,structural:true,blocks:false}),
   freeze({id:'opening-street-frontage',mesh:'opening_street_frontage',x:50,y:7.5,yaw:0,scale:1,interactive:false,structural:true,blocks:false}),
-  freeze({id:'opening-street-service-history',mesh:'opening_street_service_history',x:86,y:218,yaw:0,scale:1,interactive:false,structural:true,blocks:false}),
+  // The service-history skin (opening_street_service_history, still in the
+  // pack) is not placed any more. It was the corrugated backing the yard's
+  // ranges once stood flush against; the ranges were turned to face the
+  // gardens (data/yard-turn.js) and the skin was not, so its sheets stood
+  // across the gardens walk as a black wall in front of the Lyric. Seb,
+  // 2026-11-15: "the lyric has a wall in front of it".
   freeze({id:'opening-street-municipal-tree',mesh:'opening_street_tree_small',x:74,y:201,yaw:-.24,scale:1,interactive:false,structural:true,blocks:false}),
   freeze({id:'opening-street-park-bench-west',mesh:ARRIVAL_COURT.meshes.bench,x:66.5,y:201.5,yaw:Math.PI/2,scale:1,interactive:false,structural:true,blocks:false}),
   freeze({id:'opening-street-park-bench-east',mesh:ARRIVAL_COURT.meshes.bench,x:71.5,y:201.5,yaw:-Math.PI/2,scale:1,interactive:false,structural:true,blocks:false}),

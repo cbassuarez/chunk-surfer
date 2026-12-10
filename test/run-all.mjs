@@ -42,7 +42,7 @@ const tests = [
   'test/ophanim-road-rain.spec.mjs',
   'test/opening-prologue-audio-host.spec.mjs',
   'test/ending-drive-off.spec.mjs',
-  'test/last-minutes.spec.mjs','test/film-leak.spec.mjs','test/field-sky-film.spec.mjs','test/road-cast.spec.mjs','test/cab-radio.spec.mjs','test/cab-light.spec.mjs','test/window-takeover.spec.mjs','test/ending-walk-off.spec.mjs','test/whose-life.spec.mjs',
+  'test/last-minutes.spec.mjs','test/film-leak.spec.mjs','test/field-sky-film.spec.mjs','test/background-voices-audio.spec.mjs','test/road-cast.spec.mjs','test/cab-radio.spec.mjs','test/cab-light.spec.mjs','test/window-takeover.spec.mjs','test/ending-walk-off.spec.mjs','test/whose-life.spec.mjs',
   'test/source-rest-horizon.spec.mjs',
   'test/source-continuation-escher.spec.mjs',
   'test/source-continuation-islands.spec.mjs',

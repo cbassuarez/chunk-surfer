@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "vigil-menin-gate",
+      "place": "vigil",
+      "title": "Crowd Waiting Menin Gate 2016.wav",
+      "author": "Stitlown",
+      "url": "https://freesound.org/people/Stitlown/sounds/399070/",
+      "licence": "CC0 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download": "https://cdn.freesound.org/previews/399/399070_2356446-hq.mp3",
+      "encoding": "Freesound HQ MP3 preview; not the original upload",
+      "sourceDuration": 11.980375,
+      "sourceSha256": "4178ac822fb0633ddcb1751d2074888b2f900ef688709aaee0f824083d026f77",
+      "pageSha256": "9a0b8eece4f630133f8757f8203e4d325ebc27ff96bbc74845fc1ac35d7de37f"
+    },
+    {
+      "id": "vigil-rotherham-hall",
+      "place": "vigil",
+      "title": "crowd_of_people_in_a_hall.wav",
+      "author": "kwahmah_02",
+      "url": "https://freesound.org/people/kwahmah_02/sounds/254810/",
+      "licence": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "download": "https://cdn.freesound.org/previews/254/254810_4486188-hq.mp3",
+      "encoding": "Freesound HQ MP3 preview; not the original upload",
+      "sourceDuration": 82.568707,
+      "sourceSha256": "23e5f0500bf0df3bebaffa20307c9639e2a405309f8013fa106ca2c58569b180",
+      "pageSha256": "9dab3e44e1a9c20f60b032f61a8b8035f1c203626619dee514f60840d497a3b8"
+    },
+    {
+      "id": "party-london-drinks",
+      "place": "party",
+      "title": "Full Drunken Atmos 1.WAV",
+      "author": "Cheeseheadburger",
+      "url": "https://freesound.org/people/Cheeseheadburger/sounds/170479/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "download": "https://cdn.freesound.org/previews/170/170479_2479316-hq.mp3",
+      "encoding": "Freesound HQ MP3 preview; not the original upload",
+      "sourceDuration": 69.132313,
+      "sourceSha256": "f4063be6e25969f7257aeaa8a7645cae2e31b9af2e12c7942a9aac4704e7db04",
+      "pageSha256": "838620e8b9beee066c33c1903ea16cc90807cb67b75961dc3f8c929458884f3e"
+    },
+    {
+      "id": "party-house-distant",
+      "place": "party",
+      "title": "Medium house party walla, ambience, chatter.wav",
+      "author": "SpliceSound",
+      "url": "https://freesound.org/people/SpliceSound/sounds/338114/",
+      "licence": "CC0 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download": "https://cdn.freesound.org/previews/338/338114_1480854-hq.mp3",
+      "encoding": "Freesound HQ MP3 preview; not the original upload",
+      "sourceDuration": 38.581875,
+      "sourceSha256": "6304540d36ef5899a5b8c4a8c690daa2a09b02b0861182207cd124960b211795",
+      "pageSha256": "53141bbe245807ddf371fefd8883270229fe8977b84beabec0c2dc994e401708"
+    },
+    {
+      "id": "bar-london-pub",
+      "place": "bar",
+      "title": "London Pub Ambience",
+      "author": "mdayalan",
+      "url": "https://freesound.org/people/mdayalan/sounds/398224/",
+      "licence": "CC0 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download": "https://cdn.freesound.org/previews/398/398224_1061768-hq.mp3",
+      "encoding": "Freesound HQ MP3 preview; not the original upload",
+      "sourceDuration": 719.263875,
+      "sourceSha256": "cb2077af5163973449ffd99ceda270847257d3512452744074e97d02ce40f444",
+      "pageSha256": "82ebbc65495951724863cf701ed0d55e5ab27ca04b1be4e8a4218c496b13fd03"
+    },
+    {
+      "id": "bar-union-bar",
+      "place": "bar",
+      "title": "Bar atmosphere - Busy.wav",
+      "author": "fogma",
+      "url": "https://freesound.org/people/fogma/sounds/19869/",
+      "licence": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "download": "https://cdn.freesound.org/previews/19/19869_93683-hq.mp3",
+      "encoding": "Freesound HQ MP3 preview; not the original upload",
+      "sourceDuration": 1075.613813,
+      "sourceSha256": "ab3e799026dbacc7e33c375211a58de0c64cb88b0c2f5f957a5518234ba84b1d",
+      "pageSha256": "f5d8cad6b0f8da0e05d83b60d581c9ce80db5d91ebdc6756a85d4022937a3c06"
+    },
+    {
+      "id": "bar-cambridge-pub",
+      "place": "bar",
+      "title": "noisy_cambridge_pub.wav",
+      "author": "Zac_Gist",
+      "url": "https://freesound.org/people/Zac_Gist/sounds/457286/",
+      "licence": "CC0 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download": "https://cdn.freesound.org/previews/457/457286_2608006-hq.mp3",
+      "encoding": "Freesound HQ MP3 preview; not the original upload",
+      "sourceDuration": 32.669456,
+      "sourceSha256": "7b795d97173089752a4b0ad3300fedcaf0c41443448d4e612720b7ac41b47cd1",
+      "pageSha256": "b81a677a671aaa9dac66b8b0ca0def6eb6cff452c39553d0fc6a29423fdf14a5"
+    },
+    {
+      "id": "student-conservatory-warmup",
+      "place": "student",
+      "title": "Room Tone - KCB before practice classical orchestra",
+      "author": "leauronz",
+      "url": "https://freesound.org/people/leauronz/sounds/728165/",
+      "licence": "CC0 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download": "https://cdn.freesound.org/previews/728/728165_11482633-hq.mp3",
+      "encoding": "Freesound HQ MP3 preview; not the original upload",
+      "sourceDuration": 75.5,
+      "sourceSha256": "1cdefebf0df191919a3c85e8150bf96cb8bf0fb678c19de4a0704ea17f88bd59",
+      "pageSha256": "9e4aea602c1fd6ecf99154f7f06c4edb1b72446d51dbc2b2de80a8f8f9ee702c"
+    },
+    {
+      "id": "student-practice-hallway",
+      "place": "student",
+      "title": "College practice room hallway",
+      "author": "WillLikesSound",
+      "url": "https://freesound.org/people/WillLikesSound/sounds/760084/",
+      "licence": "CC0 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download": "https://cdn.freesound.org/previews/760/760084_13658951-hq.mp3",
+      "encoding": "Freesound HQ MP3 preview; not the original upload",
+      "sourceDuration": 31,
+      "sourceSha256": "85a163c75d0a471257286b623afd0cd2178fc0f69b99f9f91293cbdec5073e58",
+      "pageSha256": "7c3470667adba218ee1efe88436c07da9d3200d049d60ca243c32afddcbf5da1"
+    },
+    {
+      "id": "student-exeter-atrium",
+      "place": "student",
+      "title": "University of Exeter on a windy day.wav",
+      "author": "lyndseymel",
+      "url": "https://freesound.org/people/lyndseymel/sounds/241371/",
+      "licence": "CC0 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "download": "https://cdn.freesound.org/previews/241/241371_4250920-hq.mp3",
+      "encoding": "Freesound HQ MP3 preview; not the original upload",
+      "sourceDuration": 121.765442,
+      "sourceSha256": "79a664d814142f55664e8600b30fd6d8330882a6558039f4b11a6faf63bd3630",
+      "pageSha256": "52786a8e595b7ec83a50271e111ff9d4ca9e4df07dbb2406b447bd9b8d380de8"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "vigil-menin-gate",
+      "place": "vigil",
+      "file": "vigil-menin-gate.mp3",
+      "bytes": 122301,
+      "sha256": "2a4a9409cb310262885ebb0fc984b3180e57daab1b9be8008f434f92195f8ac6",
+      "sampleRate": 32000,
+      "channels": 1,
+      "duration": 10.083094,
+      "loopSeconds": 10.083094,
+      "excerpt": {
+        "start": 0,
+        "seconds": 11.480375
+      },
+      "crossfadeSeconds": 1.377645,
+      "filter": "[0:a]atrim=start=0:duration=11.480375,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono,highpass=f=90,lowpass=f=9000,loudnorm=I=-25:LRA=11:TP=-6,aresample=32000,asplit=3[a][b][c];[a]atrim=start=10.102730000000001:end=11.480375,asetpts=PTS-STARTPTS,afade=t=out:st=0:d=1.377645:curve=qsin[tail];[b]atrim=start=0:end=1.377645,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=1.377645:curve=qsin[head];[c]atrim=start=1.377645:end=10.102730000000001,asetpts=PTS-STARTPTS[middle];[tail][head]amix=inputs=2:normalize=0:duration=longest[seam];[seam][middle]concat=n=2:v=0:a=1[out]",
+      "measured": {
+        "integratedLufs": -24.9,
+        "truePeakDbfs": -11.9
+      },
+      "decodedFloat32Bytes": 1290640
+    },
+    {
+      "id": "vigil-rotherham-hall",
+      "place": "vigil",
+      "file": "vigil-rotherham-hall.mp3",
+      "bytes": 913293,
+      "sha256": "d5adf6028c57689db836b9adf002a930b8a9d9446281efe778487e6d84a7130a",
+      "sampleRate": 32000,
+      "channels": 1,
+      "duration": 76,
+      "loopSeconds": 76,
+      "excerpt": {
+        "start": 1,
+        "seconds": 78
+      },
+      "crossfadeSeconds": 2,
+      "filter": "[0:a]atrim=start=1:duration=78,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono,highpass=f=90,lowpass=f=9000,loudnorm=I=-25:LRA=11:TP=-6,aresample=32000,asplit=3[a][b][c];[a]atrim=start=76:end=78,asetpts=PTS-STARTPTS,afade=t=out:st=0:d=2:curve=qsin[tail];[b]atrim=start=0:end=2,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=2:curve=qsin[head];[c]atrim=start=2:end=76,asetpts=PTS-STARTPTS[middle];[tail][head]amix=inputs=2:normalize=0:duration=longest[seam];[seam][middle]concat=n=2:v=0:a=1[out]",
+      "measured": {
+        "integratedLufs": -25.8,
+        "truePeakDbfs": -11.8
+      },
+      "decodedFloat32Bytes": 9728000
+    },
+    {
+      "id": "party-london-drinks",
+      "place": "party",
+      "file": "party-london-drinks.mp3",
+      "bytes": 800109,
+      "sha256": "702f966b349b1c7d0d1c984fccdee2e03d0bbc38bc1f7c6a2b9fd5446fec879d",
+      "sampleRate": 32000,
+      "channels": 1,
+      "duration": 66.565469,
+      "loopSeconds": 66.565469,
+      "excerpt": {
+        "start": 0,
+        "seconds": 68.632313
+      },
+      "crossfadeSeconds": 2,
+      "filter": "[0:a]atrim=start=0:duration=68.632313,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono,highpass=f=90,lowpass=f=9000,loudnorm=I=-25:LRA=11:TP=-6,aresample=32000,asplit=3[a][b][c];[a]atrim=start=66.632313:end=68.632313,asetpts=PTS-STARTPTS,afade=t=out:st=0:d=2:curve=qsin[tail];[b]atrim=start=0:end=2,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=2:curve=qsin[head];[c]atrim=start=2:end=66.632313,asetpts=PTS-STARTPTS[middle];[tail][head]amix=inputs=2:normalize=0:duration=longest[seam];[seam][middle]concat=n=2:v=0:a=1[out]",
+      "measured": {
+        "integratedLufs": -24.7,
+        "truePeakDbfs": -6.6
+      },
+      "decodedFloat32Bytes": 8520384
+    },
+    {
+      "id": "party-house-distant",
+      "place": "party",
+      "file": "party-house-distant.mp3",
+      "bytes": 433773,
+      "sha256": "dc6fe25efa5ac96afcc986b0aaf01fa5605e6352aa933f0fda39f5792e246eed",
+      "sampleRate": 32000,
+      "channels": 1,
+      "duration": 36.06375,
+      "loopSeconds": 36.06375,
+      "excerpt": {
+        "start": 0,
+        "seconds": 38.081875
+      },
+      "crossfadeSeconds": 2,
+      "filter": "[0:a]atrim=start=0:duration=38.081875,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono,highpass=f=90,lowpass=f=9000,loudnorm=I=-25:LRA=11:TP=-6,aresample=32000,asplit=3[a][b][c];[a]atrim=start=36.081875:end=38.081875,asetpts=PTS-STARTPTS,afade=t=out:st=0:d=2:curve=qsin[tail];[b]atrim=start=0:end=2,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=2:curve=qsin[head];[c]atrim=start=2:end=36.081875,asetpts=PTS-STARTPTS[middle];[tail][head]amix=inputs=2:normalize=0:duration=longest[seam];[seam][middle]concat=n=2:v=0:a=1[out]",
+      "measured": {
+        "integratedLufs": -24,
+        "truePeakDbfs": -7.5
+      },
+      "decodedFloat32Bytes": 4616160
+    },
+    {
+      "id": "bar-london-pub",
+      "place": "bar",
+      "file": "bar-london-pub.mp3",
+      "bytes": 1057149,
+      "sha256": "0325b322f8c71e4d6fdf9181eaa13c5d54d3061198150d4688a891bb82c3e485",
+      "sampleRate": 32000,
+      "channels": 1,
+      "duration": 88,
+      "loopSeconds": 88,
+      "excerpt": {
+        "start": 420,
+        "seconds": 90
+      },
+      "crossfadeSeconds": 2,
+      "filter": "[0:a]atrim=start=420:duration=90,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono,highpass=f=90,lowpass=f=9000,loudnorm=I=-25:LRA=11:TP=-6,aresample=32000,asplit=3[a][b][c];[a]atrim=start=88:end=90,asetpts=PTS-STARTPTS,afade=t=out:st=0:d=2:curve=qsin[tail];[b]atrim=start=0:end=2,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=2:curve=qsin[head];[c]atrim=start=2:end=88,asetpts=PTS-STARTPTS[middle];[tail][head]amix=inputs=2:normalize=0:duration=longest[seam];[seam][middle]concat=n=2:v=0:a=1[out]",
+      "measured": {
+        "integratedLufs": -25.6,
+        "truePeakDbfs": -6.2
+      },
+      "decodedFloat32Bytes": 11264000
+    },
+    {
+      "id": "bar-union-bar",
+      "place": "bar",
+      "file": "bar-union-bar.mp3",
+      "bytes": 1057149,
+      "sha256": "db9d828c50cbe41a4c9b16b820790820e0751b7338cb565aa210fd528f02d12c",
+      "sampleRate": 32000,
+      "channels": 1,
+      "duration": 88,
+      "loopSeconds": 88,
+      "excerpt": {
+        "start": 360,
+        "seconds": 90
+      },
+      "crossfadeSeconds": 2,
+      "filter": "[0:a]atrim=start=360:duration=90,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono,highpass=f=90,lowpass=f=9000,loudnorm=I=-25:LRA=11:TP=-6,aresample=32000,asplit=3[a][b][c];[a]atrim=start=88:end=90,asetpts=PTS-STARTPTS,afade=t=out:st=0:d=2:curve=qsin[tail];[b]atrim=start=0:end=2,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=2:curve=qsin[head];[c]atrim=start=2:end=88,asetpts=PTS-STARTPTS[middle];[tail][head]amix=inputs=2:normalize=0:duration=longest[seam];[seam][middle]concat=n=2:v=0:a=1[out]",
+      "measured": {
+        "integratedLufs": -25,
+        "truePeakDbfs": -8.7
+      },
+      "decodedFloat32Bytes": 11264000
+    },
+    {
+      "id": "bar-cambridge-pub",
+      "place": "bar",
+      "file": "bar-cambridge-pub.mp3",
+      "bytes": 362925,
+      "sha256": "d779b10b38fb6e6891bd6067498f4ea2b429dd568207531348662f9e961cb2dd",
+      "sampleRate": 32000,
+      "channels": 1,
+      "duration": 30.138938,
+      "loopSeconds": 30.138938,
+      "excerpt": {
+        "start": 0,
+        "seconds": 32.169456
+      },
+      "crossfadeSeconds": 2,
+      "filter": "[0:a]atrim=start=0:duration=32.169456,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono,highpass=f=90,lowpass=f=9000,loudnorm=I=-25:LRA=11:TP=-6,aresample=32000,asplit=3[a][b][c];[a]atrim=start=30.169455999999997:end=32.169456,asetpts=PTS-STARTPTS,afade=t=out:st=0:d=2:curve=qsin[tail];[b]atrim=start=0:end=2,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=2:curve=qsin[head];[c]atrim=start=2:end=30.169455999999997,asetpts=PTS-STARTPTS[middle];[tail][head]amix=inputs=2:normalize=0:duration=longest[seam];[seam][middle]concat=n=2:v=0:a=1[out]",
+      "measured": {
+        "integratedLufs": -25.9,
+        "truePeakDbfs": -9.7
+      },
+      "decodedFloat32Bytes": 3857788
+    },
+    {
+      "id": "student-conservatory-warmup",
+      "place": "student",
+      "file": "student-conservatory-warmup.mp3",
+      "bytes": 877005,
+      "sha256": "e4a938727e89dfa4631510142529e31e98d8f04194461ee3855fdace65fee5c4",
+      "sampleRate": 32000,
+      "channels": 1,
+      "duration": 73,
+      "loopSeconds": 73,
+      "excerpt": {
+        "start": 0,
+        "seconds": 75
+      },
+      "crossfadeSeconds": 2,
+      "filter": "[0:a]atrim=start=0:duration=75,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono,highpass=f=90,lowpass=f=9000,loudnorm=I=-25:LRA=11:TP=-6,aresample=32000,asplit=3[a][b][c];[a]atrim=start=73:end=75,asetpts=PTS-STARTPTS,afade=t=out:st=0:d=2:curve=qsin[tail];[b]atrim=start=0:end=2,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=2:curve=qsin[head];[c]atrim=start=2:end=73,asetpts=PTS-STARTPTS[middle];[tail][head]amix=inputs=2:normalize=0:duration=longest[seam];[seam][middle]concat=n=2:v=0:a=1[out]",
+      "measured": {
+        "integratedLufs": -24.1,
+        "truePeakDbfs": -6.4
+      },
+      "decodedFloat32Bytes": 9344000
+    },
+    {
+      "id": "student-practice-hallway",
+      "place": "student",
+      "file": "student-practice-hallway.mp3",
+      "bytes": 343053,
+      "sha256": "4420e78913bb70bbcc3c5eb8e423878c8d0baed57aee376692936f0f1e1543cc",
+      "sampleRate": 32000,
+      "channels": 1,
+      "duration": 28.5,
+      "loopSeconds": 28.5,
+      "excerpt": {
+        "start": 0,
+        "seconds": 30.5
+      },
+      "crossfadeSeconds": 2,
+      "filter": "[0:a]atrim=start=0:duration=30.5,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono,highpass=f=90,lowpass=f=9000,loudnorm=I=-25:LRA=11:TP=-6,aresample=32000,asplit=3[a][b][c];[a]atrim=start=28.5:end=30.5,asetpts=PTS-STARTPTS,afade=t=out:st=0:d=2:curve=qsin[tail];[b]atrim=start=0:end=2,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=2:curve=qsin[head];[c]atrim=start=2:end=28.5,asetpts=PTS-STARTPTS[middle];[tail][head]amix=inputs=2:normalize=0:duration=longest[seam];[seam][middle]concat=n=2:v=0:a=1[out]",
+      "measured": {
+        "integratedLufs": -26.3,
+        "truePeakDbfs": -6.4
+      },
+      "decodedFloat32Bytes": 3648000
+    },
+    {
+      "id": "student-exeter-atrium",
+      "place": "student",
+      "file": "student-exeter-atrium.mp3",
+      "bytes": 625149,
+      "sha256": "3a876fd926c539997c04e7811698e286adb08fc118466f90a7b9b2a4009908d8",
+      "sampleRate": 32000,
+      "channels": 1,
+      "duration": 52,
+      "loopSeconds": 52,
+      "excerpt": {
+        "start": 64,
+        "seconds": 54
+      },
+      "crossfadeSeconds": 2,
+      "filter": "[0:a]atrim=start=64:duration=54,asetpts=PTS-STARTPTS,aformat=channel_layouts=mono,highpass=f=90,lowpass=f=9000,loudnorm=I=-25:LRA=11:TP=-6,aresample=32000,asplit=3[a][b][c];[a]atrim=start=52:end=54,asetpts=PTS-STARTPTS,afade=t=out:st=0:d=2:curve=qsin[tail];[b]atrim=start=0:end=2,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=2:curve=qsin[head];[c]atrim=start=2:end=52,asetpts=PTS-STARTPTS[middle];[tail][head]amix=inputs=2:normalize=0:duration=longest[seam];[seam][middle]concat=n=2:v=0:a=1[out]",
+      "measured": {
+        "integratedLufs": -24.7,
+        "truePeakDbfs": -6.4
+      },
+      "decodedFloat32Bytes": 6656000
+    }
+  ],
+  "encodedBytes": 6591906,
+  "decodedFloat32BytesByPlace": {
+    "vigil": 11018640,
+    "party": 13136544,
+    "bar": 26385788,
+    "student": 19648000
+  },
+  "audition": {
+    "byAssistant": false,
+    "reason": "No listening in this session: excerpts chosen from the uploaders' descriptions; the game mix is unverified."
+  }
+}

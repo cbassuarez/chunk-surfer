@@ -80,15 +80,21 @@ export const HANDHELD_TORCH_MODELS = Object.freeze({
   throw: Object.freeze({ model: 'flashlight-throw', barrelRadius: .14, lens: Object.freeze([0, 1.595, 0]), beam: Object.freeze([0, 1, 0]), up: Object.freeze([0, 0, 1]) }),
   flood: Object.freeze({ model: 'flashlight-flood', barrelRadius: .163, lens: Object.freeze([0, 1.322, .218]), beam: Object.freeze([0, 0, 1]), up: Object.freeze([0, 1, 0]) }),
 });
-export function torchModelToGrip([x, y, z]) {
-  return [x * TORCH_MODEL_SCALE, (y - BARREL_MIDDLE) * TORCH_MODEL_SCALE + GRIP_MIDDLE, z * TORCH_MODEL_SCALE];
+// slide: how far the torch sits forward through the fist along its barrel (metres).
+export function torchModelToGrip([x, y, z], slide = 0) {
+  return [x * TORCH_MODEL_SCALE, (y - BARREL_MIDDLE) * TORCH_MODEL_SCALE + GRIP_MIDDLE + slide, z * TORCH_MODEL_SCALE];
 }
 
 // Close in, the way a torch is carried to see by: the fist about a forearm's
 // length in front of the chest, a little right of centre, the beam aimed to
 // meet the middle of the view a few metres ahead. `grip` is where the grip
-// frame's origin sits; `roll` cants the torch about its beam.
-export const HANDHELD_TORCH_POSE = Object.freeze({ grip: Object.freeze([.15, -.24, -.33]), aimAt: 6, roll: 0 });
+// frame's origin sits; `aimY` is how far below the eye the beam meets that
+// distance (0: what you look at); `roll` turns torch and fist together about
+// the beam; `slide` moves the torch forward through the fist; `diagonal` is
+// how far the barrel lies across the palm from square (render/torch-rig.js).
+// Provisional (2026-11-21, not yet judged by Seb): the best of the raw sweep in
+// artifacts/torch-hands/poses/diag-sheet.png, beam on the floor 4 m ahead.
+export const HANDHELD_TORCH_POSE = Object.freeze({ grip: Object.freeze([.16, -.19, -.33]), aimAt: 4, aimY: .9, roll: -.6, slide: 0, diagonal: .7 });
 
 // A rotation (3x3, rows) taking the local pair (beam, up) onto (forward, upward).
 function alignBasis(beam, up, forward, upward) {
@@ -118,14 +124,15 @@ export function handheldTorchPose({ model = 'reference', sway = [0, 0, 0], drop 
   const spec = HANDHELD_TORCH_MODELS[model] || HANDHELD_TORCH_MODELS.reference;
   const [pitch = 0, yaw = 0, roll = 0] = sway;
   const grip = [pose.grip[0] + roll * .05, pose.grip[1] - drop + pitch * .04, pose.grip[2]];
-  const target = [Math.sin(yaw) * pose.aimAt, Math.sin(pitch) * pose.aimAt, -pose.aimAt];
+  const target = [Math.sin(yaw) * pose.aimAt, Math.sin(pitch) * pose.aimAt - (Number(pose.aimY) || 0), -pose.aimAt];
   const forward = normalize(sub(target, grip));
   const upward = rotateAbout([0, 1, 0], forward, Number(pose.roll) || 0);
   const rotation = alignBasis(spec.beam, spec.up, forward, upward);
-  const origin = grip.map((v, i) => v + apply(rotation, torchModelToGrip(spec.lens))[i]);
+  const slide = Number(pose.slide) || 0;
+  const origin = grip.map((v, i) => v + apply(rotation, torchModelToGrip(spec.lens, slide))[i]);
   const right = normalize(cross(forward, [0, 1, 0]));
   const up = cross(right, forward);
-  return { model: spec.model, barrelRadius: spec.barrelRadius * TORCH_MODEL_SCALE, grip, rotation,
+  return { model: spec.model, barrelRadius: spec.barrelRadius * TORCH_MODEL_SCALE, grip, rotation, slide, diagonal: Number(pose.diagonal) || 0,
     quaternion: quaternionOf(rotation), scale: TORCH_MODEL_SCALE, lamp: { origin, forward, right, up } };
 }
 export function handheldTorchLamp(options = {}) {

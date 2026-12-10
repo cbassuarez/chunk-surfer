@@ -16,7 +16,7 @@ import { shouldHideCrossEnvelopeProp } from '../src/game/prop-visibility.js';
 const stats=JSON.parse(fs.readFileSync('public/assets/opening-street.stats.json','utf8'));
 assert.equal(Object.keys(OPENING_STREET_ASSETS).length,13);
 assert.equal(Object.keys(OPENING_STREET_MESHES).length,4);
-assert.equal(OPENING_STREET_PROPS.length,11);
+assert.equal(OPENING_STREET_PROPS.length,10,'eleven authored, the service-history skin retired');
 assert.equal(OPENING_STREET_CAPTURE_PRESETS.length,5);
 assert.deepEqual(OPENING_STREET_CAPTURE_PRESETS.map((preset)=>preset.id),[
   'arrival','frontage','service-lane-entrance','service-yard','modern-annex',
@@ -61,7 +61,9 @@ const rustDetail=service.rustyMetal03+service.rustyMetal04;
 assert.ok(rustDetail<service.corrugatedIron*.1,'detail rust remains localized');
 assert.ok(service.rustyPaintedMetal<service.corrugatedIron*.2,'painted rust remains subordinate');
 assert.deepEqual(Object.keys(service).filter((role)=>['modernCladding','boxProfile'].includes(role)).sort(),['boxProfile','modernCladding']);
-assert.equal(OPENING_STREET_PROPS.filter((prop)=>prop.mesh==='opening_street_service_history').length,1,'one modern intervention shares one authored layer');
+// The skin stays in the pack but is not placed: after the yard turn it stood
+// across the gardens walk in front of the Lyric (data/opening-street.js).
+assert.equal(OPENING_STREET_PROPS.filter((prop)=>prop.mesh==='opening_street_service_history').length,0,'the pre-turn service skin is retired');
 
 const tree=OPENING_STREET_PROPS.find((prop)=>prop.mesh==='opening_street_tree_small');
 assert.equal(tree.y,201,'the municipal tree is placed inside the mapped park edge');

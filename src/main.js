@@ -444,7 +444,10 @@ import { drawActiveInventory } from './render/active-inventory.js';
 import { drawFieldHeldItem, fieldHeldItemLayout, fieldHeldItemDiagnostics, warmFieldHeldItem } from './render/field-held-item.js';
 import { afterRecorderStopPress, cancelRecorderRigPress, clearRecorderRigPointer, noteRecorderRigPress, recorderRigPointer, warmRecorderRig } from './render/recorder-rig.js';
 import { createRecorderRigMotion, BRACKET_PITCH } from './render/recorder-rig-motion.js';
-import { torchKind, torchReach, recorderRaiseCost, TORCH_HANDLING_NOISE, HEADLAMP_LAMP, handheldTorchLamp } from './game/torch-hands.js';
+import { torchKind, torchReach, recorderRaiseCost, TORCH_HANDLING_NOISE, HEADLAMP_LAMP, HANDHELD_TORCH_MODELS, HANDHELD_TORCH_POSE, handheldTorchPose } from './game/torch-hands.js';
+import { drawTorchRig, warmTorchRig, torchRigDiagnostics, setTorchRigReview } from './render/torch-rig.js';
+import { practicalLightOnHand, torchBounceField, viewTransform } from './render/torch-hand-light.js';
+import { resolveTorchFrame, torchFalloffSample, torchAngularSample } from './render/torch-optics.js';
 import * as ENCOUNTERS from './game/encounters.js';
 import * as MIC from './game/mic.js';
 import { createRecordingScareSelector } from './game/recording-scare-policy.js';
@@ -5719,16 +5722,58 @@ function stowHandheldTorchForRecorder(){
 const torchRigMotion=createRecorderRigMotion();
 let torchSway=[0,0,0];
 function tickTorchSway(now){
-  if(!REC.lightOn()||currentTorchKind()!=='handheld'){torchRigMotion.reset();torchSway=[0,0,0];return;}
+  // The torch in the hand sways whether or not it is lit: it is drawn either way.
+  if(currentTorchKind()!=='handheld'){torchRigMotion.reset();torchSway=[0,0,0];return;}
+  if(flagTest('bag.taken'))void warmTorchRig(currentTorchModel());
   const active=!paused&&!document.hidden&&gameplayInputLifecycleActive();
   const frame=torchRigMotion.frame(now,{look:R3.r3dLookAngles(),moving:active&&(recorderTraveling||!!renderMove?.mainStair),
     raised:false,visible:true,reducedMotion:shakeMode()!=='full',active});
   const idle=-Math.PI/2-BRACKET_PITCH-7*Math.PI/180;
   torchSway=[frame.rotation[0]-idle,frame.rotation[1],frame.rotation[2]];
 }
+// Which of the van's lights is in the hand (game/torch-hands.js HANDHELD_TORCH_MODELS).
+function currentTorchModel(){
+  const fitted=normalizeFieldKit(getSave().fieldKit).flashlight;
+  return HANDHELD_TORCH_MODELS[fitted]?fitted:'reference';
+}
+// One pose for the drawn torch and the world's beam: the light leaves the lens you see.
+let torchPoseReview=null;// dev probe only: __probe.torchRig({pose})
+function currentTorchPose(){return handheldTorchPose({model:currentTorchModel(),sway:torchSway,
+  pose:torchPoseReview?{...HANDHELD_TORCH_POSE,...torchPoseReview}:HANDHELD_TORCH_POSE});}
 function playerLampFrame(){
   if(!REC.lightOn())return null;
-  return currentTorchKind()==='headlamp'?HEADLAMP_LAMP:handheldTorchLamp({sway:torchSway});
+  return currentTorchKind()==='headlamp'?HEADLAMP_LAMP:currentTorchPose().lamp;
+}
+// THE TORCH IN THE HAND (render/torch-rig.js): drawn with the world's lens and
+// lit by the room it is in, with the world's own lamp formulas, then printed
+// at this frame's capture exposure. Nothing here is tuned per place.
+function torchRigFrame(){
+  const pose=currentTorchPose(),kit=normalizeFieldKit(getSave().fieldKit);
+  const lighting=R3.r3dLightingDebug(),camera=R3.r3dViewCamera();
+  const eye=[camera.eye.x,camera.eye.y,camera.eye.z];
+  const basis=resolveTorchFrame({eye,yaw:camera.yaw,pitch:camera.pitch});
+  const view=viewTransform({eye,right:basis.right,up:basis.up,forward:basis.forward});
+  // The plan is folded (logicalToPhysical): world points near the player are
+  // tested in the player's own logical frame.
+  const physical=FP.logicalToPhysical(px,py)||{x:px,z:py};
+  const offsetX=(physical.x??px)-px,offsetZ=(physical.z??physical.y??py)-py;
+  const isSolid=(x,z)=>FP.isSolid(x-offsetX,z-offsetZ);
+  const hand=view.toWorld(pose.grip);
+  const lamps=practicalLightOnHand(lighting.lights,hand,{toViewDirection:view.directionToView,isSolid,cell:CELL});
+  const torch=lighting.torch||{},power=REC.lightOn()?Math.max(0,Number(torch.power)||0):0;
+  const floorY=FP.floorAt(px,py),ceilY=FP.ceilAt(px,py);
+  const field=torchBounceField({origin:view.toWorld(pose.lamp.origin),forward:view.directionToWorld(pose.lamp.forward),
+    right:view.directionToWorld(pose.lamp.right),up:view.directionToWorld(pose.lamp.up),power,optics:torch,isSolid,cell:CELL,
+    floorY,ceilY:ceilY>floorY+.5?ceilY:null,angular:torchAngularSample,falloff:(d)=>torchFalloffSample(d,torch.reach),shoulder:torch.shoulder});
+  const bounce=field.irradiance,bounceDirection=view.directionToView(field.direction);
+  return {model:currentTorchModel(),housing:kit.cosmetics?.flashlightHousing||'graphite',pose,
+    tanHalfFov:camera.tanHalfFov,
+    light:{ambientColor:lighting.ambientColor,ambientIntensity:lighting.ambientIntensity,
+      outdoors:isOutdoorZone(FP.zoneAt(px,py)),lamps,bounce,bounceDirection,bounceHits:field.hits,torchPower:power,torchColor:torch.color},
+    print:R3.r3dPrintTone(),
+    display:{profile:R3.r3dLookStatus().profile,screen:R3.r3dScreen().effective,
+      settings:R3.r3dPixelMeshSettings(),screenScale:1/R3.r3dRenderScale()},
+    injury:REC.recState().injuries,reducedMotion:shakeMode()!=='full'};
 }
 function recorderRigFrame(owner,{interactive=true}={}){
   if(!recorderRigPose)return null;
@@ -20554,6 +20599,10 @@ function drawOrdinaryHeldItem(inventory){
   const held=inventory.held;
   // A headlamp is on your head, not in your hand: nothing to show in the corner.
   if(!held||held.toolId==='torch'&&currentTorchKind()==='headlamp'){drawFieldHeldItem({frame:{active:false,present:false}});return;}
+  // A handheld torch is carried close, in the world's own perspective and light
+  // (render/torch-rig.js), never in the corner inset. While its models load,
+  // nothing is drawn rather than the old inset.
+  if(held.toolId==='torch'){drawFieldHeldItem({frame:{active:false,present:false}});drawTorchRig(torchRigFrame());return;}
   const lighting=R3.r3dLightingDebug();
   uiDraw(({ctx,dpr,cellW,cellH})=>{
     const rect=fieldHeldItemLayout({width:ctx.canvas.width,height:ctx.canvas.height,
@@ -38628,6 +38677,9 @@ function installProbe(){
     fieldKit:(patch=null)=>{if(patch&&typeof patch==='object')saveCommit({fieldKit:normalizeFieldKit({...getSave().fieldKit,...patch})});return normalizeFieldKit(getSave().fieldKit);},
     torchState:()=>({on:REC.lightOn(),kind:currentTorchKind(),recorderInHands:recorderInHands(),lamp:playerLampFrame(),held:currentActiveInventory().held?.toolId||null,
       deckLowered:liveTakeRecorderLowered(),canLower:canLowerLiveTakeRecorder(),slating:REC.isSlating(),levelCheckRoom:takeRoom===LEVEL_CHECK_ROOM,tutorial:TUT.tutorialActive()}),
+    // The torch in the hand: what the rig drew last frame, and the frame it would draw now.
+    torchRig:({pose,review}={})=>{if(pose!==undefined)torchPoseReview=pose;if(review!==undefined)setTorchRigReview(review);
+      return {drawn:torchRigDiagnostics(),frame:currentTorchKind()==='handheld'?torchRigFrame():null};},
     // The walk in: its state and this frame's reveal; 'skip' ends it for a capture.
     homeArrival:(action=null)=>{
       if(action==='skip'){homeArrival=null;scenes.remove?.(`thought:door-field:${HOME_ARRIVAL_START}`);flagApply([HOME_ARRIVAL_FLAG]);}

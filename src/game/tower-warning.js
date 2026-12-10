@@ -57,10 +57,15 @@ function beginDeparture(s){
 // This is an embodied conversation, not a scene or a dialogue tree. No input
 // ownership, camera target or choice is produced; the host presents his
 // current line as a subtitle and nothing else.
+// A pivot point saved before he moved to the Lyric (2026-11) belongs to the old
+// street corner: resuming from it would walk him across the town. Points that
+// are not beside where he stands now are dropped, and the walk resumes on the
+// authored stand, as for saves from before the pivot existed.
+const nearStand=p=>p&&Math.hypot(p.x-SPEC.position.x,p.z-SPEC.position.z)<4?p:null;
 export function freshTowerWarning(value=null){
   const phase=phases.has(value?.phase)?value.phase:'waiting';
-  const start=point(value?.start),anchor=point(value?.anchor);
-  const departFrom=Number.isFinite(Number(value?.departFrom))&&value?.departFrom!==null?Number(value.departFrom):null;
+  const start=nearStand(point(value?.start)),anchor=nearStand(point(value?.anchor));
+  const departFrom=anchor&&Number.isFinite(Number(value?.departFrom))&&value?.departFrom!==null?Number(value.departFrom):null;
   const departTo=Number.isFinite(Number(value?.departTo))&&value?.departTo!==null?Number(value.departTo):null;
   return{schema:2,phase,elapsed:Math.max(0,finite(value?.elapsed)),phaseSeconds:Math.max(0,finite(value?.phaseSeconds)),
     lineIndex:Math.round(clamp(value?.lineIndex,0,SPEC.lines.length-1)),lineGap:Math.max(0,finite(value?.lineGap)),

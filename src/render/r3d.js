@@ -4522,6 +4522,12 @@ export function r3dPulsePixelMesh(ms = 1800) {
   pixelMeshStatus.enabled = true;
   return r3dPixelMeshStatus();
 }
+// The print's ends and exposure as this frame applied them, for an overlay that
+// must print like the room it sits in (render/torch-rig.js).
+export function r3dPrintTone() {
+  return { captureExposure: pixelMeshStatus.captureExposure, blackPoint: pixelMeshStatus.blackPoint,
+    whitePoint: pixelMeshStatus.whitePoint };
+}
 export function r3dPixelMeshStatus() {
   return {
     ...pixelMeshStatus,

@@ -8,6 +8,7 @@ import { STANDING_TEAR_REPERTOIRE } from './standing-tear-memory-score.js';
 import { DOOR_AUDIO_SOURCES } from './door-audio-assets.js';
 import { FOOTSTEP_AUDIO_SOURCES } from './footstep-audio-assets.js';
 import { HEARTBEAT_AUDIO_SOURCES } from './heartbeat-audio-assets.js';
+import { BACKGROUND_VOICES_AUDIO_SOURCES } from './background-voices-audio.js';
 import {WINDOW_MEDIA_EXTENSION_SOURCES} from './window-media-sources.js';
 import {WINDOW_MEDIA_ELVD_SOURCES} from './window-media-elvd-sources.js';
 import {STILLNESS_ANATOMY} from './generated/stillness-anatomy.js';
@@ -193,6 +194,13 @@ export const CREDITS = Object.freeze([
       `${source.title} — ${source.author} (${source.licence})`,source.url,source.licenceUrl,
       `Adapted: ${source.changes}`,
     ]).concat(['Original lossless studio Foley performances, not biological heart recordings.'])),
+  }),
+  Object.freeze({
+    heading: 'Background Voices Recordings',
+    lines: Object.freeze(BACKGROUND_VOICES_AUDIO_SOURCES.flatMap(source=>[
+      `${source.title} — ${source.author} (${source.licence})`,source.url,source.licenceUrl,
+      `Adapted: ${source.changes}`,
+    ]).concat(['Published HQ MP3 previews; original uploads were not acquired.'])),
   }),
   Object.freeze({
     heading: 'Chapel Service Recordings',
